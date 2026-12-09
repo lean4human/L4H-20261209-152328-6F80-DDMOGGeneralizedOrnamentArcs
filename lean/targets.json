@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152328-6F80-DDMOGGeneralizedOrnamentArcs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pair of positive integers $s,k$, determine the fewest internal arcs of a generalized $s$-node ornament on $k$ vertices. Prove that no such ornament exists for $k<4$. For $k\\ge 4$, prove that the minimum is $4$ for $s=1$, $3$ for $(s,k)=(2,4)$, $2$ for $s=2$ and $k\\ge 5$, and $0$ for $s\\ge 3$. Each asserted minimum must be attained and be a lower bound for every feasible attachment.",
+          "title": "Minimum internal arc count of a generalized DDMOG ornament (Question 1.11)",
+          "value": "The exact minima identify when the cross arcs alone can balance both label sets and how many internal arcs are required at one or two attachment vertices."
+        },
+        "zh": {
+          "statement": "对每一对正整数 $s,k$，求恰有 $s$ 个附接点的 $k$ 阶广义饰图的最少内部弧数。证明 $k<4$ 时不存在这样的饰图。对 $k\\ge 4$，证明最小值在 $s=1$ 时为 $4$，在 $(s,k)=(2,4)$ 时为 $3$，在 $s=2$ 且 $k\\ge 5$ 时为 $2$，在 $s\\ge 3$ 时为 $0$。须证明每个最小值可达，且是所有可行附接的下界。",
+          "title": "广义差分距离幻定向图饰图的最少内部弧数（问题 1.11）",
+          "value": "精确最小值刻画了何时仅靠跨图弧就能使两组标号达到权平衡，并确定了只有一个或两个附接点时所需的内部弧数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2 Question 1.11 (p. 4), generalized in §4 at Definition 4.1, equation (7) and the following sparsity paragraph (p. 16).",
+        "path": "README.md",
+        "prior_credit": "Question 1.11 cites Aceska, Lort and Ripperger’s Ornaments and Difference Distance Magic Oriented Graphs, arXiv:2606.16001v1, §4. Aceska, Lort, Ripperger and Wilcher give a partial answer for generalized attachments in Proposition 4.2, constructing an edgeless 3m-vertex ornament for 3 ≤ s ≤ n when the stated Langford sequence exists. The TrureTuring archive records the complete generalized classification with unrestricted base order.",
+        "revision": "27f2a04620d6348773826c3a9db7b76bf1570f13",
+        "sha256": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf"
+      },
+      "state": "preparing",
+      "target_digest": "a91fe062de0df54ac39140473174dc1ac4c0a2c03c5f523275ba738a4cf664ad"
+    }
+  }
 }
