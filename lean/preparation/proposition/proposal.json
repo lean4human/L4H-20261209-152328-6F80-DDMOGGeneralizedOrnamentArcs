@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The base has arbitrary order $n$ and carries a given difference distance magic (DDM) labeling by $1,\\ldots,n$. The ornament has $k$ vertices and is labeled bijectively by $n+1,\\ldots,n+k$.",
+      "id": "vertex-labels",
+      "lean_fragment": "abbrev DDMOGGeneralizedOrnamentArcs.Vertex (n k : ℕ) := Fin n ⊕ Fin k\n\n/-- The two labeled vertex sets of Definition 4.1. -/\ndef DDMOGGeneralizedOrnamentArcs.label {n k : ℕ} : Vertex n k → ℤ\n  | .inl i => (i.val : ℤ) + 1\n  | .inr j => (n : ℤ) + (j.val : ℤ) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A DDM labeling has zero weight at every vertex, where the weight is the incoming neighbor label sum minus the outgoing neighbor label sum.",
+      "id": "ddm-weights",
+      "lean_fragment": "    (∀ i : Fin n,\n      weight (fun a b : Fin n => adj (.inl a) (.inl b)) (fun a => (a.val : ℤ) + 1) i = 0) ∧\n    (∀ v, weight adj label v = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite orientations of simple graphs. The base has arbitrary order $n$ and carries a given difference distance magic (DDM) labeling by $1,\\ldots,n$. The ornament has $k$ vertices and is labeled bijectively by $n+1,\\ldots,n+k$. Use the generalized attachment of Definition 4.1. Preserve both internal arc sets and both labelings, and choose any set of directed arcs between the two vertex sets that makes the joined graph an orientation and the combined labeling DDM.",
+      "id": "generalized-attachment",
+      "lean_fragment": "  {m | ∃ (n : ℕ) (adj : Vertex n k → Vertex n k → Prop),\n    Std.Asymm adj ∧\n    (∀ i : Fin n,\n      weight (fun a b : Fin n => adj (.inl a) (.inl b)) (fun a => (a.val : ℤ) + 1) i = 0) ∧\n    (∀ v, weight adj label v = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly $s$ distinct base vertices must be incident to cross arcs.",
+      "id": "attachment-sites",
+      "lean_fragment": "    ((Finset.univ : Finset (Fin n)).filter\n      (fun i => ∃ j : Fin k, adj (.inl i) (.inr j) ∨ adj (.inr j) (.inl i))).card = s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count only arcs with both ends in the ornament.",
+      "id": "internal-arc-count",
+      "lean_fragment": "    ((Finset.univ : Finset (Fin k × Fin k)).filter\n      (fun e => adj (.inr e.1) (.inr e.2))).card = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair of positive integers $s,k$, determine the fewest internal arcs of a generalized $s$-node ornament on $k$ vertices. Prove that no such ornament exists for $k<4$.",
+      "id": "positive-parameters-and-nonexistence",
+      "lean_fragment": "  ∀ s k : ℕ, 0 < s → 0 < k →\n    (k < 4 → feasibleArcCounts s k = ∅) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 4$, prove that the minimum is $4$ for $s=1$, $3$ for $(s,k)=(2,4)$, $2$ for $s=2$ and $k\\ge 5$, and $0$ for $s\\ge 3$.",
+      "id": "piecewise-minimum",
+      "lean_fragment": "def DDMOGGeneralizedOrnamentArcs.minimumArcCount (s k : ℕ) : ℕ :=\n  if s = 1 then 4 else if s = 2 then (if k = 4 then 3 else 2) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each asserted minimum must be attained and be a lower bound for every feasible attachment.",
+      "id": "attainment-and-lower-bound",
+      "lean_fragment": "    (4 ≤ k → IsLeast (feasibleArcCounts s k) (minimumArcCount s k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27f2a04620d6348773826c3a9db7b76bf1570f13",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact least internal arc count for all positive site counts and ornament orders, with unrestricted base order. It demands nonexistence below order four and attainment and a lower bound at every larger order.",
+      "credit": "Question 1.11 cites the question of Aceska, Lort and Ripperger in reference [2]. Aceska, Lort, Ripperger and Wilcher give the generalized setting and the conditional partial result in Definition 4.1 and Proposition 4.2. The TrureTuring archive records the full generalized classification.",
+      "motivation": "The generalized construction lets a vertex balance labels across several cross arcs. The number of internal ornament arcs measures how much additional structure is needed to obtain zero weight at every vertex.",
+      "statement": "For each pair of positive integers $s,k$, determine the fewest internal arcs of a generalized $s$-node ornament on $k$ vertices. Prove that no such ornament exists for $k<4$. For $k\\ge 4$, prove that the minimum is $4$ for $s=1$, $3$ for $(s,k)=(2,4)$, $2$ for $s=2$ and $k\\ge 5$, and $0$ for $s\\ge 3$. Each asserted minimum must be attained and be a lower bound for every feasible attachment.",
+      "title": "Minimum internal arc count of a generalized DDMOG ornament (Question 1.11)"
+    },
+    "zh": {
+      "contribution": "目标覆盖所有正的附接点数和饰图阶数，基图阶数可变。饰图小于四阶时要求证明不存在可行附接，其余情形要求给定最小值可达且为全体可行附接的下界。",
+      "credit": "问题 1.11 转引 Aceska、Lort 和 Ripperger 的文献 [2]。Aceska、Lort、Ripperger 和 Wilcher 给出定义 4.1 的广义设定及命题 4.2 的有条件部分解答。全参数分类登记于 TrureTuring 档案。",
+      "motivation": "广义附接允许同一顶点借助多条跨图弧平衡邻点标号。饰图内部弧数衡量在这一自由度下还需多少内部结构，才能使基图与合成图满足零权条件。",
+      "statement": "对每一对正整数 $s,k$，求恰有 $s$ 个附接点的 $k$ 阶广义饰图的最少内部弧数。证明 $k<4$ 时不存在这样的饰图。对 $k\\ge 4$，证明最小值在 $s=1$ 时为 $4$，在 $(s,k)=(2,4)$ 时为 $3$，在 $s=2$ 且 $k\\ge 5$ 时为 $2$，在 $s\\ge 3$ 时为 $0$。须证明每个最小值可达，且是所有可行附接的下界。",
+      "title": "广义差分距离幻定向图饰图的最少内部弧数（问题 1.11）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152328-6F80-DDMOGGeneralizedOrnamentArcs",
+  "review_scope": {
+    "boundary_cases": "The small-order obligation covers k = 1, 2 and 3 for every positive s. The order-four boundary splits the two-site case from k ≥ 5. Zero sites and zero ornament order are outside the source question.",
+    "correspondence": {
+      "conclusion": "All positive pairs with k below four have empty feasibility sets. For k at least four the least count is four, three, two or zero in the four specified cases, in each case both attained and a universal lower bound.",
+      "correspondence": "Transporting adjacency along the label bijections yields the sum type encoding. Conversely, the two induced restrictions and the cross arcs of a witnessing relation recover the two labeled graphs and their generalized join.",
+      "definitions": "An oriented base has a given consecutive DDM labeling and the ornament receives the next k labels bijectively. Their join keeps both internal arc sets and uses cross arcs to obtain a DDM labeling.",
+      "hypotheses": "Finite simple orientations, two consecutive label blocks, and the base and joined zero-weight conditions constrain the witnesses. Exactly s distinct base vertices are incident to cross arcs and isolated vertices are allowed.",
+      "reviewer": "site-review-jWsN7x4vN-njholgDTIJ9F-fZPGrRpAET1Svx7qlLPw",
+      "scope": "The task uses Definition 4.1 with free base order and counts arcs of the ornament itself. The four minima and the infeasibility threshold are the classification recorded by TrureTuring. The fixed-base-order question is separate.",
+      "source_statement": "In arXiv:2611.10196v1, Question 1.11 on page 4 asks for the fewest arcs at positive s and k. Page 16 restates sparsity for the generalized ornament after Definition 4.1 and equation (7)."
+    },
+    "dependencies": "Definitions 1.1–1.2 and 1.5 give weights, DDM labeling, and attachment sites. Definition 4.1 and equation (7) govern the generalized join. The text uses finite sums, finite cardinalities and IsLeast from Mathlib.",
+    "domains": "Positive natural numbers s and k parameterize the question. The natural base order n is existential in each witness. Labels are the specified positive integer intervals and weights are signed integers.",
+    "nonvacuity": "Positive s requires actual cross arcs. In the feasible range IsLeast requires a witness of its value in addition to a lower bound, including for the zero-arc ornament.",
+    "preparer": "site-publication-27f2a04620d6348773826c3a9db7b76bf1570f13",
+    "reviewer": "site-review-jWsN7x4vN-njholgDTIJ9F-fZPGrRpAET1Svx7qlLPw",
+    "source_sha256": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf",
+    "target_digest": "a91fe062de0df54ac39140473174dc1ac4c0a2c03c5f523275ba738a4cf664ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2 Question 1.11 (p. 4), generalized in §4 at Definition 4.1, equation (7) and the following sparsity paragraph (p. 16).",
+    "path": "README.md",
+    "prior_credit": "Question 1.11 cites Aceska, Lort and Ripperger’s Ornaments and Difference Distance Magic Oriented Graphs, arXiv:2606.16001v1, §4. Aceska, Lort, Ripperger and Wilcher give a partial answer for generalized attachments in Proposition 4.2, constructing an edgeless 3m-vertex ornament for 3 ≤ s ≤ n when the stated Langford sequence exists. The TrureTuring archive records the complete generalized classification with unrestricted base order.",
+    "revision": "27f2a04620d6348773826c3a9db7b76bf1570f13",
+    "sha256": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf"
+  },
+  "source_digest": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf",
+  "sources": {
+    "README.md": {
+      "sha256": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev DDMOGGeneralizedOrnamentArcs.Vertex (n k : ℕ) := Fin n ⊕ Fin k\n\n/-- The two labeled vertex sets of Definition 4.1. -/\ndef DDMOGGeneralizedOrnamentArcs.label {n k : ℕ} : Vertex n k → ℤ\n  | .inl i => (i.val : ℤ) + 1\n  | .inr j => (n : ℤ) + (j.val : ℤ) + 1\n\nopen Classical in\n/-- The incoming neighbor label sum minus the outgoing neighbor label sum. -/\nnoncomputable def DDMOGGeneralizedOrnamentArcs.weight {V : Type} [Fintype V]\n    (adj : V → V → Prop) (labels : V → ℤ) (v : V) : ℤ :=\n  ∑ u, ((if adj u v then labels u else 0) - (if adj v u then labels u else 0))\n\nopen Classical in\n/-- Restrict the joined orientation to recover the base and the ornament.\nThe base and the joined graph both carry their given DDM labelings. -/\nnoncomputable def DDMOGGeneralizedOrnamentArcs.feasibleArcCounts (s k : ℕ) : Set ℕ :=\n  {m | ∃ (n : ℕ) (adj : Vertex n k → Vertex n k → Prop),\n    Std.Asymm adj ∧\n    (∀ i : Fin n,\n      weight (fun a b : Fin n => adj (.inl a) (.inl b)) (fun a => (a.val : ℤ) + 1) i = 0) ∧\n    (∀ v, weight adj label v = 0) ∧\n    ((Finset.univ : Finset (Fin n)).filter\n      (fun i => ∃ j : Fin k, adj (.inl i) (.inr j) ∨ adj (.inr j) (.inl i))).card = s ∧\n    ((Finset.univ : Finset (Fin k × Fin k)).filter\n      (fun e => adj (.inr e.1) (.inr e.2))).card = m}\n\n/-- The proposed minimum on the feasible domain s > 0 and k ≥ 4. -/\ndef DDMOGGeneralizedOrnamentArcs.minimumArcCount (s k : ℕ) : ℕ :=\n  if s = 1 then 4 else if s = 2 then (if k = 4 then 3 else 2) else 0\n\nopen DDMOGGeneralizedOrnamentArcs in\ndef wishpool_target_prop : Prop :=\n  ∀ s k : ℕ, 0 < s → 0 < k →\n    (k < 4 → feasibleArcCounts s k = ∅) ∧\n    (4 ≤ k → IsLeast (feasibleArcCounts s k) (minimumArcCount s k))\n",
+    "state": "preparing",
+    "target_digest": "a91fe062de0df54ac39140473174dc1ac4c0a2c03c5f523275ba738a4cf664ad"
+  },
+  "target_id": "proposition"
+}
