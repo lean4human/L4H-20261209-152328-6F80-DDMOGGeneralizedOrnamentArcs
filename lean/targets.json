@@ -24,6 +24,30 @@
           "value": "精确最小值刻画了何时仅靠跨图弧就能使两组标号达到权平衡，并确定了只有一个或两个附接点时所需的内部弧数。"
         }
       },
+      "review": {
+        "boundary_cases": "The small-order obligation covers k = 1, 2 and 3 for every positive s. The order-four boundary splits the two-site case from k ≥ 5. Zero sites and zero ornament order are outside the source question.",
+        "correspondence": {
+          "conclusion": "All positive pairs with k below four have empty feasibility sets. For k at least four the least count is four, three, two or zero in the four specified cases, in each case both attained and a universal lower bound.",
+          "correspondence": "Transporting adjacency along the label bijections yields the sum type encoding. Conversely, the two induced restrictions and the cross arcs of a witnessing relation recover the two labeled graphs and their generalized join.",
+          "definitions": "An oriented base has a given consecutive DDM labeling and the ornament receives the next k labels bijectively. Their join keeps both internal arc sets and uses cross arcs to obtain a DDM labeling.",
+          "hypotheses": "Finite simple orientations, two consecutive label blocks, and the base and joined zero-weight conditions constrain the witnesses. Exactly s distinct base vertices are incident to cross arcs and isolated vertices are allowed.",
+          "reviewer": "site-review-jWsN7x4vN-njholgDTIJ9F-fZPGrRpAET1Svx7qlLPw",
+          "scope": "The task uses Definition 4.1 with free base order and counts arcs of the ornament itself. The four minima and the infeasibility threshold are the classification recorded by TrureTuring. The fixed-base-order question is separate.",
+          "source_statement": "In arXiv:2611.10196v1, Question 1.11 on page 4 asks for the fewest arcs at positive s and k. Page 16 restates sparsity for the generalized ornament after Definition 4.1 and equation (7)."
+        },
+        "dependencies": "Definitions 1.1–1.2 and 1.5 give weights, DDM labeling, and attachment sites. Definition 4.1 and equation (7) govern the generalized join. The text uses finite sums, finite cardinalities and IsLeast from Mathlib.",
+        "domains": "Positive natural numbers s and k parameterize the question. The natural base order n is existential in each witness. Labels are the specified positive integer intervals and weights are signed integers.",
+        "evidence": {
+          "audit_sha256": "93a8ba27bca53d2b5c2c235558d351f7388f24e148449f0fd2f85347638a32ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0cf660db2b2a32ee2712e58a9a7dc93608cb0f08c74695d54fc0fdfc0534a0f9"
+        },
+        "nonvacuity": "Positive s requires actual cross arcs. In the feasible range IsLeast requires a witness of its value in addition to a lower bound, including for the zero-arc ornament.",
+        "preparer": "site-publication-27f2a04620d6348773826c3a9db7b76bf1570f13",
+        "reviewer": "site-review-jWsN7x4vN-njholgDTIJ9F-fZPGrRpAET1Svx7qlLPw",
+        "source_sha256": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf",
+        "target_digest": "a91fe062de0df54ac39140473174dc1ac4c0a2c03c5f523275ba738a4cf664ad"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "27f2a04620d6348773826c3a9db7b76bf1570f13",
         "sha256": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a91fe062de0df54ac39140473174dc1ac4c0a2c03c5f523275ba738a4cf664ad"
     }
   }
