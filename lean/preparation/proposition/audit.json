@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty base has an empty left summand and cannot have a positive attachment count. At k = 1 the right summand has label n + 1.",
+      "clause": "vertex-labels",
+      "conclusion": "Reindexing each graph by its labels transports the adjacency and yields the displayed label function with both original labels preserved.",
+      "definitions": "Fin n and Fin k index the two vertex sets by their existing labels. The injections into their disjoint sum keep the two sets distinct.",
+      "dependencies": "The indexing uses finite sets and integer labels. The ranges follow from the upper bounds on indices in Fin n and Fin k.",
+      "hypotheses": "The base labels form a bijection with 1 through n and the ornament labels form a bijection with the next k integers.",
+      "nonvacuity": "Each allowed pair of label blocks is represented, including distinct base orders for the same values of s and k.",
+      "quantifiers": "The order k is a fixed parameter of feasibility. The base order n is chosen inside each feasibility witness.",
+      "scope_and_credit": "The label blocks and their union follow Definition 4.1 and equation (7) on page 16, with the DDM label convention of Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an isolated vertex both neighbor sums are zero, so the equations allow the isolated vertices used in the paper.",
+      "clause": "ddm-weights",
+      "conclusion": "The two equations impose the DDM condition on the base with its given labeling and on the join with the extended labeling.",
+      "definitions": "The weight sums labels of incoming neighbors and subtracts labels of outgoing neighbors, using adj u v and adj v u in that order.",
+      "dependencies": "The finite sum in weight uses integer subtraction so a negative contribution from an outgoing neighbor retains its sign.",
+      "hypotheses": "The base restriction uses its own arcs and labels. The second equation uses the combined adjacency and combined labels.",
+      "nonvacuity": "Each equation constrains every vertex with incident arcs. The base equation applies even when cross arcs are also incident in the joined orientation.",
+      "quantifiers": "The base condition is universal over base vertices and the joined condition is universal over both vertex blocks.",
+      "scope_and_credit": "Definitions 1.1–1.2 on pages 1–2 give the sign convention and magic constant zero. Definition 4.1 requires the join to be DDM.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both restrictions may be disconnected or edgeless. At a base vertex without cross arcs the joined equation uses exactly the original neighbors.",
+      "clause": "generalized-attachment",
+      "conclusion": "A paper attachment transports to a joined adjacency under the label bijections, and any witnessing adjacency restricts to a paper attachment with the same counts.",
+      "definitions": "Restricting adjacency to each block recovers its internal arcs. The remaining arcs join the two blocks, giving the set E in Definition 4.1.",
+      "dependencies": "The correspondence uses the two label bijections and the finite oriented graph axioms. The base and joined zero-weight conditions constrain the choices of arcs.",
+      "hypotheses": "An asymmetric relation excludes loops and reverse pairs. A proposition-valued adjacency records a single arc at each ordered pair.",
+      "nonvacuity": "The relation can include several cross arcs at a vertex, permitting the edgeless ornament joined by cross arcs in Proposition 4.2.",
+      "quantifiers": "For each feasible count the order n and the entire joined adjacency are existentially quantified. Each such witness yields a permitted base and ornament.",
+      "scope_and_credit": "Section 4 explicitly generalizes the weighted-sum construction to any attachment scheme, and Definition 4.1 retains the internal arcs through their union with E.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinality is at most n. Thus s > 0 requires a nonempty set of attachment vertices and forces n ≥ s.",
+      "clause": "attachment-sites",
+      "conclusion": "Each base vertex incident to one or more cross arcs contributes one unit to the attachment count.",
+      "definitions": "Membership of a base vertex in the filter records exactly incidence to the ornament. The cardinality counts elements of Fin n.",
+      "dependencies": "This clause depends on the left and right injections and the existence of cross adjacency. The weight conditions apply separately.",
+      "hypotheses": "The required number of incident base vertices is exactly s, with inward and outward arcs both giving incidence.",
+      "nonvacuity": "A positive site count requires actual cross arcs. Disjoint unlinked label blocks would give an empty filter.",
+      "quantifiers": "For each base vertex i the filter asks whether there exists an ornament vertex j with a cross arc in either direction.",
+      "scope_and_credit": "Definition 1.5 on page 2 names adjacent base vertices as attachment nodes, and §4 uses the same count for generalized ornaments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter can be empty for an edgeless ornament while the base filter for attachment vertices has positive cardinality.",
+      "clause": "internal-arc-count",
+      "conclusion": "The filter cardinality agrees with the number of arcs of H in the stated minimization problem.",
+      "definitions": "The filtered Fin k product represents the arc set of the ornament restriction, recording the direction by the order of the pair.",
+      "dependencies": "The right injection and joined adjacency determine this set. Its cardinality is a natural number, including zero.",
+      "hypotheses": "Asymmetry excludes diagonal arcs and the coexistence of two directions on the same pair. The filter requires both endpoints in the ornament.",
+      "nonvacuity": "The count is evaluated on the same orientation that witnesses the labeling and attachment conditions.",
+      "quantifiers": "For a given witnessing orientation all ordered pairs of right-block vertices are tested, and the count is the proposed feasible value m.",
+      "scope_and_credit": "The sparsity paragraph after equation (7) distinguishes the arc count of the generalized ornament itself from the arc count of the join.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonexistence clause covers k = 1, 2 and 3. Cases s = 0 and k = 0 lie outside the question’s positive domain.",
+      "clause": "positive-parameters-and-nonexistence",
+      "conclusion": "Any generalized attachment would produce an internal arc count, so emptiness is equivalent to absence of all such attachments.",
+      "definitions": "The empty set states that zero natural numbers occur as internal arc counts of a feasible generalized attachment.",
+      "dependencies": "The statement depends on exact site incidence and the feasibility definition, which quantifies over all base orders and all joined orientations.",
+      "hypotheses": "The nonexistence clause assumes s > 0, k > 0 and k < 4 and keeps the base order unrestricted.",
+      "nonvacuity": "The implication has positive-domain instances at all three small orders and asks for a nonexistence result for every positive site count there.",
+      "quantifiers": "The target ranges over all natural numbers s and k subject to positivity. For each such pair the first implication covers k below four.",
+      "scope_and_credit": "Question 1.11 asks for both parameters positive. The claimed infeasibility threshold comes from the TrureTuring classification and is an obligation of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 4 the two-site value is three. For k ≥ 5 it is two, while the one-site and at-least-three-site values stay four and zero respectively.",
+      "clause": "piecewise-minimum",
+      "conclusion": "The piecewise value is the candidate least count supplied to IsLeast for the specified feasibility set.",
+      "definitions": "The nested conditions give four for s = 1, three for s = 2 and k = 4, two for s = 2 and k ≥ 5, and zero for s ≥ 3.",
+      "dependencies": "The branch values use natural arithmetic and the domain guards in wishpool_target_prop. Their correctness requires the full extremal assertion.",
+      "hypotheses": "The guards s > 0 and k ≥ 4 make the final s-branch exactly s ≥ 3, and the k-branch after excluding 4 exactly k ≥ 5.",
+      "nonvacuity": "Each branch requires attainment through IsLeast. The zero-arc branch still requires a join with s actual attachment vertices.",
+      "quantifiers": "The proposed value is applied to every positive s and every k ≥ 4 in the second branch of the target.",
+      "scope_and_credit": "The TrureTuring archive records the four values. Proposition 4.2 gives a conditional edgeless construction and supplies prior credit for that part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 4 the least qualifying value must be attained there. For s ≥ 3 the value zero still requires the existence of a feasible attachment.",
+      "clause": "attainment-and-lower-bound",
+      "conclusion": "A candidate minimum must occur as the internal arc count of a witness and be at most the count of every other feasible witness.",
+      "definitions": "IsLeast combines membership of the candidate in the set with the lower-bound property on that set in the natural number order.",
+      "dependencies": "The two obligations use the membership definition of feasibleArcCounts and the natural number order in Mathlib IsLeast.",
+      "hypotheses": "Feasibility includes arbitrary base order, both weight conditions and exactly s attachment vertices. The lower bound uses all witnesses on that domain.",
+      "nonvacuity": "Membership of the proposed minimum forces a nonempty feasible set and rules out satisfaction by a vacuous universal lower bound.",
+      "quantifiers": "For each positive parameter pair with k ≥ 4 there is a minimizing feasible attachment, and the comparison ranges over every feasible count.",
+      "scope_and_credit": "Question 1.11 and the §4 sparsity paragraph ask for an exact extremum. The archive records the full result for this domain, with a separate base-order classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0cf660db2b2a32ee2712e58a9a7dc93608cb0f08c74695d54fc0fdfc0534a0f9",
+  "repository": "lean4human/L4H-20261209-152328-6F80-DDMOGGeneralizedOrnamentArcs",
+  "reviewer_operation": "site-review-jWsN7x4vN-njholgDTIJ9F-fZPGrRpAET1Svx7qlLPw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement instantiates the extremum asked for in Question 1.11 using the generalized join and sparsity paragraph of §4. The eight anchors cover the labeled domains, the two zero-weight conditions, the joined orientation, exact site and internal arc counts, the positive quantifiers, the empty range and the proposed least values with attainment and lower bounds. The paper gives a conditional zero-arc construction in Proposition 4.2. The exact full-range classification comes from the fixed TrureTuring archive.",
+  "source_digest": "c4dfa8b5190cd402c873be0488c838e6959587435ebfb1c3cf0fe2ec51e184bf",
+  "target_id": "proposition"
+}
