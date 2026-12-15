@@ -82,7 +82,7 @@ private theorem ornamentCounts_eq (s k : ℕ) :
   · rintro ⟨V, W, _, _, G, g, H, h, toHigh, toBase, hk, attachment, harcs⟩
     let n := Fintype.card V
     have hg : Set.BijOn g Set.univ (Set.Icc ((0 : ℤ) + 1) ((0 : ℤ) + n)) := by
-      simpa only [zero_add] using attachment.baseDDM.1
+      simpa only [IsConsecutiveLabeling, n, zero_add] using attachment.baseDDM.1
     have hh : Set.BijOn h Set.univ (Set.Icc ((n : ℤ) + 1) ((n : ℤ) + k)) := by
       simpa only [n, hk] using high_labels attachment
     obtain ⟨baseIndex, hBaseIndex⟩ := exists_high_indices 0 n hg
@@ -126,9 +126,15 @@ private theorem ornamentCounts_eq (s k : ℕ) :
           change toHigh (baseIndex i) (highIndex (highIndex.symm x)) ∨
             toBase (highIndex (highIndex.symm x)) (baseIndex i)
           simpa only [highIndex.apply_symm_apply] using hx
-      simp only [hSite]
-      rw [ornamentFilterCard baseIndex (fun i => ∃ x : W, toHigh i x ∨ toBase x i)]
-      exact attachment.card_sites
+      have hCard := ornamentFilterCard baseIndex (fun i => ∃ x : W, toHigh i x ∨ toBase x i)
+      refine Eq.trans (congrArg Finset.card ?_) (hCard.trans ?_)
+      · apply Finset.ext
+        intro i
+        simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hSite i
+      · refine Eq.trans (congrArg Finset.card ?_) attachment.card_sites
+        apply Finset.ext
+        intro v
+        simp only [sites, Finset.mem_filter]
     · change ((Finset.univ : Finset (Fin k × Fin k)).filter
           (fun e => H.Adj (highIndex e.1) (highIndex e.2))).card = m
       calc
